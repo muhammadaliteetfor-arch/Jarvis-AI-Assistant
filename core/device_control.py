@@ -6,7 +6,12 @@ import shutil
 import subprocess
 import threading
 import time
-from ctypes import HRESULT, POINTER, c_float, c_uint, c_uint32, c_void_p, cast
+from ctypes import POINTER, c_float, c_long, c_uint, c_uint32, c_void_p, cast
+
+try:
+    from ctypes import HRESULT
+except ImportError:  # Non-Windows CI / headless Linux
+    HRESULT = c_long
 
 
 def _volume_endpoint():
