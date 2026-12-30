@@ -557,6 +557,8 @@ class TestBiometricAuthSecurity(unittest.TestCase):
 
     def test_real_onnx_models_checksum_and_inference_and_calibration(self):
         real_cfg = load_biometric_config(base_dir=".")
+        if not all(os.path.isfile(real_cfg.resolve_path(spec.path, ".")) for spec in real_cfg.models.values()):
+            self.skipTest("Local ONNX models not present on disk")
         paths = verify_model_checksums(real_cfg, base_dir=".")
         self.assertEqual(len(paths), 5)
         self.assertIn("CPUExecutionProvider", select_onnx_providers(prefer_cuda=False))
