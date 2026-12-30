@@ -158,10 +158,7 @@ if getattr(sys, "frozen", False):
     _BASE_DIR = os.path.dirname(os.path.abspath(sys.executable))
     _RESOURCE_DIR = getattr(sys, "_MEIPASS", _BASE_DIR)
 else:
-    _this_dir = os.path.dirname(os.path.abspath(globals().get("__file__", ".")))
-    if _this_dir not in sys.path:
-        sys.path.insert(0, _this_dir)
-    _BASE_DIR = os.path.dirname(_this_dir) if os.path.basename(_this_dir).lower() == "src" else _this_dir
+    _BASE_DIR = os.path.dirname(os.path.abspath(globals().get("__file__", ".")))
     _RESOURCE_DIR = _BASE_DIR
 
 MEMORY_FILE = os.path.join(_BASE_DIR, "memory.json")

@@ -12,4 +12,4 @@ Else
     pyw = "pythonw"
 End If
 
-shell.Run pyw & " """ & baseDir & "\src\Assistant-hud.py""", 0, False
+shell.Run pyw & " """ & baseDir & "\Assistant-hud.py""", 0, False

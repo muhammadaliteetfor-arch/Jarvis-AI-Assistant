@@ -94,31 +94,30 @@ Jarvis-AI-Assistant/
 ├── .github/
 │   └── workflows/
 │       └── ci.yml                # Automated syntax, lint & offline unit tests
+├── core/                         # Modular runtime engine
+│   ├── agent_tools.py            # Bounded tool-calling loop, schema validator, HTTP pool
+│   ├── approval_gate.py          # Human-in-the-loop approval gate
+│   ├── latency_telemetry.py      # Zero-dependency per-turn JSONL latency tracker
+│   ├── mcp_client.py             # MCP JSON-RPC 2.0 client (stdio + HTTP/SSE)
+│   ├── memory_rag.py             # Hybrid SQLite FTS5 + 128-D dense RRF memory
+│   ├── model_router.py           # Adaptive fast/reasoning/vision/local router
+│   ├── offline_ai.py             # Pooled Ollama fallback with TTL tag cache
+│   ├── orchestrator.py           # Isolated researcher/coder/reviewer sub-agents
+│   ├── safety_policy.py          # 3-tier tool safety classification
+│   └── voice_pipeline.py         # First-win STT & miniaudio streaming TTS
 ├── docs/
 │   └── REPORT.md                 # Technical report & evaluation summary
+├── Features/                     # Built-in plugins (study, coding, office, translate, etc.)
 ├── legacy/                       # Archived earlier prototype scripts
 ├── screenshots/                  # Safe, curated HUD screenshots (6 images)
-├── src/
-│   ├── Assistant-hud.py          # Primary desktop Command Center entry point
-│   ├── core/                     # Modular runtime engine
-│   │   ├── agent_tools.py        # Bounded tool-calling loop, schema validator, HTTP pool
-│   │   ├── approval_gate.py      # Human-in-the-loop approval gate
-│   │   ├── latency_telemetry.py  # Zero-dependency per-turn JSONL latency tracker
-│   │   ├── mcp_client.py         # MCP JSON-RPC 2.0 client (stdio + HTTP/SSE)
-│   │   ├── memory_rag.py         # Hybrid SQLite FTS5 + 128-D dense RRF memory
-│   │   ├── model_router.py       # Adaptive fast/reasoning/vision/local router
-│   │   ├── offline_ai.py         # Pooled Ollama fallback with TTL tag cache
-│   │   ├── orchestrator.py       # Isolated researcher/coder/reviewer sub-agents
-│   │   ├── safety_policy.py      # 3-tier tool safety classification
-│   │   └── voice_pipeline.py     # First-win STT & miniaudio streaming TTS
-│   ├── Features/                 # Built-in plugins (study, coding, office, translate, etc.)
-│   └── security/                 # Fail-closed ONNX biometric auth & config schema
+├── security/                     # Fail-closed ONNX biometric auth & config schema
 ├── tests/
-│   ├── fixtures/audio_check.mp3  # Offline deterministic MP3 fixture
-│   └── test_*.py                 # All 23 offline unit test modules (143 tests)
-├── Launch_JARVIS.bat             # Windows launcher (auto-selects .venv -> src/)
+│   └── fixtures/audio_check.mp3  # Offline deterministic MP3 fixture
+├── Assistant-hud.py              # Primary desktop Command Center entry point
+├── Launch_JARVIS.bat             # Windows launcher (auto-selects .venv)
 ├── Launch_JARVIS.vbs             # Silent Windows launcher
-├── run_all_tests.py              # Offline unit test runner (adds src/ to sys.path)
+├── run_all_tests.py              # Offline unit test runner (143 tests)
+├── test_*.py                     # 23 offline unit test modules
 ├── requirements.txt              # Pinned Python 3.13 dependencies
 ├── .env.example                  # Non-secret environment variable template
 └── .gitignore                    # Excludes secrets, biometrics, logs & ML weights
@@ -162,7 +161,7 @@ Verify checksums & enroll your encrypted local profile:
 ### 4. Launch JARVIS
 Double-click `Launch_JARVIS.vbs` (silent) or `Launch_JARVIS.bat`, or run directly:
 ```powershell
-.\.venv\Scripts\python.exe src\Assistant-hud.py
+.\.venv\Scripts\python.exe Assistant-hud.py
 ```
 
 ---

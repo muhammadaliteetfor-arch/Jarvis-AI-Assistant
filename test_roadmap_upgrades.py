@@ -122,8 +122,8 @@ class TestContextCompactor(unittest.TestCase):
         self.assertGreater(estimate_tokens(out[1]["content"]), 0)
 
     def test_load_owner_profile(self):
-        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        prof = load_owner_profile(root)
+        here = os.path.dirname(os.path.abspath(__file__))
+        prof = load_owner_profile(here)
         self.assertIn("JARVIS", prof)
 
 
@@ -157,8 +157,8 @@ class TestSubAgentOrchestrator(unittest.TestCase):
         self.assertEqual(len(seen), 3)
 
     def test_load_cron_yaml(self):
-        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        items = load_cron_yaml(os.path.join(root, "workspace", "CRON.yaml"))
+        here = os.path.dirname(os.path.abspath(__file__))
+        items = load_cron_yaml(os.path.join(here, "workspace", "CRON.yaml"))
         self.assertGreaterEqual(len(items), 3)
         self.assertEqual(items[0]["id"], "morning_briefing")
         self.assertFalse(items[0]["enabled"])

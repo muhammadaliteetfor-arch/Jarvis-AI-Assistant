@@ -29,17 +29,17 @@ jobs:
 
       - name: Run syntax compilation check
         run: |
-          python -m py_compile src/Assistant-hud.py run_all_tests.py src/core/agent_tools.py src/core/model_router.py src/core/offline_ai.py src/core/latency_telemetry.py src/core/safety_policy.py src/core/approval_gate.py src/security/biometric_auth.py
+          python -m py_compile Assistant-hud.py run_all_tests.py core/agent_tools.py core/model_router.py core/offline_ai.py core/latency_telemetry.py core/safety_policy.py core/approval_gate.py security/biometric_auth.py
 
       - name: Lint critical errors with flake8
         run: |
-          flake8 src/core src/security --count --select=E9,F63,F7,F82 --show-source --statistics
+          flake8 core security --count --select=E9,F63,F7,F82 --show-source --statistics
 
       - name: Advisory style & formatting check
         continue-on-error: true
         run: |
-          flake8 src/core src/security --max-line-length=120 --statistics
-          black --check --line-length=120 src/core/latency_telemetry.py tests/test_latency_telemetry.py tests/test_agent_loop_guards.py
+          flake8 core security --max-line-length=120 --statistics
+          black --check --line-length=120 core/latency_telemetry.py test_latency_telemetry.py test_agent_loop_guards.py
 
       - name: Run offline unit tests
         env:

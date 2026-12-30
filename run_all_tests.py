@@ -5,13 +5,6 @@ Run:  python run_all_tests.py
 import os
 import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SRC_DIR = os.path.join(HERE, "src")
-TESTS_DIR = os.path.join(HERE, "tests")
-
-if os.path.isdir(SRC_DIR) and SRC_DIR not in sys.path:
-    sys.path.insert(0, SRC_DIR)
-
 if __name__ == "__main__":
     from core.venv_bootstrap import ensure_project_venv
 
@@ -20,9 +13,9 @@ if __name__ == "__main__":
 import unittest
 
 
-def main() -> int:
-    start_dir = TESTS_DIR if os.path.isdir(TESTS_DIR) else HERE
-    suite = unittest.defaultTestLoader.discover(start_dir, pattern="test_*.py", top_level_dir=start_dir)
+def main():
+    here = os.path.dirname(os.path.abspath(__file__))
+    suite = unittest.defaultTestLoader.discover(here, pattern="test_*.py")
     runner = unittest.TextTestRunner(verbosity=2)
     result = runner.run(suite)
     return 0 if result.wasSuccessful() else 1
