@@ -186,7 +186,8 @@ def create_file_smart(
         if "visual studio code" in (active_title or "").lower():
             subprocess.Popen(f'code "{target}"', shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         else:
-            os.startfile(target)
+            if hasattr(os, "startfile"):
+                os.startfile(target)
     except OSError:
         pass
     return True, target
