@@ -8,7 +8,7 @@ from core.model_router import ModelRouter
 from core.persona import detect_reply_script
 from core.voice_pipeline import StreamingTTSPlayer
 
-_AUDIO_FIXTURE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tests", "fixtures", "audio_check.mp3")
+_AUDIO_FIXTURE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "audio_check.mp3")
 
 
 class TestRuntimeBugfixes(unittest.TestCase):

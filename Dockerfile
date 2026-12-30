@@ -4,12 +4,13 @@ FROM python:3.12-slim
 
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app/src
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir requests python-dotenv numpy
 
-COPY core/ ./core/
+COPY src/core/ ./src/core/
 COPY workspace/ ./workspace/
 COPY AGENTS.md .env.example ./
 

@@ -187,6 +187,10 @@ def load_biometric_config(
 ) -> BiometricConfig:
     """Load and strictly validate biometric configuration JSON (fail-closed on corruption)."""
     path = config_path or os.path.join(base_dir, "security", "biometric_config.json")
+    if not config_path and not os.path.isfile(path):
+        alt = os.path.join(base_dir, "src", "security", "biometric_config.json")
+        if os.path.isfile(alt):
+            path = alt
     if not os.path.isfile(path):
         return BiometricConfig().validate()
     try:

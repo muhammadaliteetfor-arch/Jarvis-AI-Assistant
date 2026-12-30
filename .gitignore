@@ -1,14 +1,47 @@
+# Secrets & environment files
 .env
+.env.*
+!.env.example
+
+# Python caches, virtualenvs & build artifacts
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 venv/
 .venv/
-.vscode/
+.venv-1/
+node_modules/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 build/
 dist/
 *.spec
+*.log
 
-# Runtime user state, biometrics & vaults
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Heavy ML/AI model weights (do NOT commit; see README for setup)
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.onnx
+*.bin
+*.safetensors
+*.ckpt
+models/buffalo_l/
+models/anti_spoof/
+
+# Runtime user state, biometrics, logs & vaults
 memory.json
 settings.json
 contacts.json
@@ -23,17 +56,14 @@ rag_index.db
 face_embeddings.npy
 face_model.yml
 voice_embeddings.npy
+proactive_state.json
 Security_Alerts/
 security/owner_biometrics.enc
 security/lockout_state.json
+logs/
 .jarvis_logs/
 .jarvis_backup_auth_stabilize/
 .jarvis_undo/
-logs/
-proactive_state.json
 Project_Vault/
-models/buffalo_l/
-models/anti_spoof/
-.venv-1/
 test_calender.py
 legacy/test_calender.py

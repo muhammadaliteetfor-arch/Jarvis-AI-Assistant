@@ -14,12 +14,12 @@ if errorlevel 1 (
 )
 "%PY_EXE%" -m PyInstaller --noconfirm --windowed --name "JARVIS" ^
     --icon="jarvis.ico" ^
-    --add-data "core;core" ^
-    --add-data "Features;Features" ^
+    --add-data "src\core;core" ^
+    --add-data "src\Features;Features" ^
     --add-data "models;models" ^
-    --add-data "security;security" ^
+    --add-data "src\security;security" ^
     --add-data "jarvis.ico;." ^
-    "Assistant-hud.py"
+    "src\Assistant-hud.py"
 if errorlevel 1 (
     echo Build failed.
     pause
