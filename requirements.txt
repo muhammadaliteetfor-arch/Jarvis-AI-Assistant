@@ -1,0 +1,41 @@
+# JARVIS Command Center dependencies (tested on Windows Python 3.13 .venv)
+numpy==2.5.5
+scipy==1.18.1
+scikit-image==0.26.0
+pillow==13.0.0
+requests==2.34.2
+python-dotenv==1.2.4
+cryptography==51.0.1
+keyring==25.7.0
+
+# Speech & Audio
+sounddevice==0.5.6
+SpeechRecognition==3.17.0
+pyttsx3==2.99
+edge-tts==7.4.2
+
+# Local ONNX Runtime Biometric Auth, Liveness & Camera Capture
+onnxruntime==1.32.0
+insightface==2.2
+onnx==1.24.0
+opencv-python==5.1.0.95
+
+# Desktop Automation, System & Clipboard
+psutil==7.2.2
+pyautogui==0.9.54
+pygetwindow==0.0.9
+pyperclip==1.11.0
+pywin32==312
+comtypes==1.4.17
+screen-brightness-control==0.27.2
+
+# Documents, Calendar, Web Search & Messaging
+pypdf==7.0.1
+python-docx==1.2.0
+openpyxl==3.1.5
+icalendar==7.3.0
+recurring-ical-events==3.8.2
+ddgs==9.16.1
+wikipedia==1.4.0
+pywhatkit==5.4
+googlesearch-python==1.3.0

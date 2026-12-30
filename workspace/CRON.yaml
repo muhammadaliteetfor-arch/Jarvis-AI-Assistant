@@ -1,0 +1,25 @@
+# Autonomous JARVIS Routine Schedule (Roadmap Phase 5)
+# Loaded by proactive/orchestrator tooling. All outbound/write actions
+# remain gated behind ApprovalGate / Telegram inline Approve/Deny.
+
+routines:
+  - id: morning_briefing
+    enabled: false
+    schedule: "08:00"
+    thinking_level: low
+    description: "Daily weather, tasks, reminders, and calendar summary."
+    deliver_to: hud
+
+  - id: git_health_check
+    enabled: false
+    schedule: "18:00"
+    thinking_level: low
+    description: "Read-only git status & branch check for the active workspace."
+    deliver_to: hud
+
+  - id: evening_wrapup
+    enabled: false
+    schedule: "21:30"
+    thinking_level: low
+    description: "Summarize completed tasks and open reminders for tomorrow."
+    deliver_to: hud

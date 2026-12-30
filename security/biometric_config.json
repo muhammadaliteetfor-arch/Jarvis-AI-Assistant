@@ -1,0 +1,69 @@
+{
+  "owner_name": "Muhammad Ali",
+  "models": {
+    "scrfd": {
+      "path": "models/buffalo_l/det_10g.onnx",
+      "sha256": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+    },
+    "arcface": {
+      "path": "models/buffalo_l/w600k_r50.onnx",
+      "sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43"
+    },
+    "landmark_2d": {
+      "path": "models/buffalo_l/2d106det.onnx",
+      "sha256": "f001b856447c413801ef5c42091ed0cd516fcd21f2d6b79635b1e733a7109dbf"
+    },
+    "fas_v2": {
+      "path": "models/anti_spoof/2.7_80x80_MiniFASNetV2.onnx",
+      "sha256": "0cbe5caec95c31de9d2ef845cb85407d76aecd1b6a2c0e343f7d35306bfbccb8",
+      "scale": 2.7
+    },
+    "fas_v1se": {
+      "path": "models/anti_spoof/4_0_0_80x80_MiniFASNetV1SE.onnx",
+      "sha256": "a25886a85cdcfa2c4ea23edb71de35f250c17827b4cadd253a972b28c80fdf1e",
+      "scale": 4.0
+    }
+  },
+  "prefer_cuda": true,
+  "camera_index": 0,
+  "det_size": [480, 480],
+  "scrfd_raw_threshold": 0.35,
+  "min_det_confidence": 0.50,
+  "min_face_px": 80,
+  "min_laplacian_var": 16.0,
+  "min_brightness": 32.0,
+  "max_brightness": 225.0,
+  "min_luma_std": 14.0,
+  "frame_min_brightness": 18.0,
+  "frame_max_brightness": 245.0,
+  "frame_min_std": 10.0,
+  "max_roll_deg": 30.0,
+  "max_yaw_ratio": 0.32,
+  "max_pitch_offset": 0.30,
+  "challenge_max_yaw": 0.48,
+  "challenge_max_pitch": 0.48,
+  "passive_liveness_threshold": 0.50,
+  "challenge_timeout_s": 8.0,
+  "challenge_pool": ["blink", "turn_left", "turn_right", "nod_down"],
+  "similarity_threshold": 0.50,
+  "centroid_threshold": 0.46,
+  "consensus_frames": 5,
+  "consensus_window_s": 6.5,
+  "verify_timeout_s": 20.0,
+  "max_identical_frames": 2,
+  "enroll_poses": 5,
+  "enroll_samples_per_pose": 2,
+  "enroll_min_consistency": 0.45,
+  "lockout_base_failures": 3,
+  "lockout_base_s": 15.0,
+  "lockout_max_s": 900.0,
+  "session_ttl_s": 900.0,
+  "session_idle_timeout_s": 300.0,
+  "presence_check_interval_s": 8.0,
+  "presence_similarity_threshold": 0.40,
+  "profile_path": "security/owner_biometrics.enc",
+  "audit_log_path": ".jarvis_logs/biometric_audit.jsonl",
+  "lockout_state_path": "security/lockout_state.json",
+  "keyring_service": "JARVIS_BiometricAuth",
+  "keyring_account": "owner_aes_gcm_key_v1"
+}

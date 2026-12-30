@@ -1,0 +1,9 @@
+services:
+  jarvis-worker:
+    build: .
+    container_name: jarvis-worker
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./workspace:/app/workspace:ro

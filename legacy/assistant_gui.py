@@ -1,16 +1,39 @@
 import os
+import importlib
 import re
 import json
 import datetime
 import webbrowser
 import threading
-import requests
+import urllib.parse
+import urllib.request
+import urllib.error
 import tkinter as tk
 from tkinter import scrolledtext
-import sounddevice as sd
-import speech_recognition as sr
-import pyttsx3
-from dotenv import load_dotenv
+try:
+    sd = importlib.import_module("sounddevice")  # type: ignore[import-not-found]
+except ImportError:
+    sd = None
+
+try:
+    import speech_recognition as sr  # type: ignore[import-not-found]
+except ImportError:
+    sr = None
+
+try:
+    import wikipedia  # type: ignore[import-not-found]
+except ImportError:
+    wikipedia = None
+
+try:
+    pyttsx3 = importlib.import_module("pyttsx3")
+except ImportError:
+    pyttsx3 = None
+try:
+    load_dotenv = importlib.import_module("dotenv").load_dotenv
+except ImportError:
+    def load_dotenv():
+        pass
 
 load_dotenv()
 
@@ -60,23 +83,54 @@ def ask_ai(question):
     history = history[-10:]
     messages = [{"role": "system", "content": system}] + history
     url = "https://api.groq.com/openai/v1/chat/completions"
-    headers = {"Authorization": "Bearer " + str(os.getenv("GROQ_API_KEY"))}
+    api_key = str(os.getenv("GROQ_API_KEY"))
+    headers = {
+        "Authorization": "Bearer " + api_key,
+        "Content-Type": "application/json"
+    }
     data = {"model": MODEL, "messages": messages}
     try:
-        resp = requests.post(url, headers=headers, json=data, timeout=60)
-        result = resp.json()
+        req = urllib.request.Request(url, data=json.dumps(data).encode("utf-8"), headers=headers, method="POST")
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            result = json.loads(resp.read().decode("utf-8"))
         if "choices" not in result:
             print("Groq error:", result)
             return "Sorry, the AI gave an error."
         reply = result["choices"][0]["message"]["content"]
         history.append({"role": "assistant", "content": reply})
         return reply
+    except urllib.error.HTTPError as e:
+        try:
+            error_detail = json.loads(e.read().decode("utf-8"))
+            print("Groq HTTP error:", error_detail)
+        except Exception:
+            print("Groq HTTP error:", e)
+        return "Sorry, the AI rejected the request."
     except Exception as e:
         return "Sorry, I could not reach the AI. Error: " + str(e)
 
 
+def wiki_summary(topic):
+    if wikipedia is None:
+        return None
+    try:
+        wikipedia.set_lang("en")
+        return wikipedia.summary(topic, sentences=2, auto_suggest=True)
+    except Exception:
+        return None
+
+
+def play_on_youtube(query):
+    try:
+        pywhatkit = __import__("pywhatkit")
+        pywhatkit.playonyt(query)
+    except Exception:
+        webbrowser.open("https://www.youtube.com/results?search_query=" + urllib.parse.quote(query))
+
+
 def handle(command, speak):
     global running
+    lookup = re.match(r"^(tell me about|who is|who was)\s+(.+)$", command)
     if "forget everything" in command:
         memory["facts"] = []
         save_memory(memory)
@@ -89,12 +143,30 @@ def handle(command, speak):
             speak("Okay, I will remember that")
         else:
             speak("What should I remember?")
+    elif command.startswith("play "):
+        query = command[5:].replace("on youtube", "").strip()
+        if query:
+            speak("Playing " + query + " on YouTube")
+            play_on_youtube(query)
+        else:
+            speak("What should I play?")
+    elif command.startswith("search ") or command.startswith("google "):
+        query = re.sub(r"^(google )?search( for)?\s*", "", command)
+        query = re.sub(r"^google\s+", "", query).replace("on google", "").strip()
+        if query:
+            speak("Searching Google for " + query)
+            webbrowser.open("https://www.google.com/search?q=" + urllib.parse.quote(query))
+        else:
+            speak("What should I search for?")
+    elif lookup and not lookup.group(2).startswith(("my ", "your ")):
+        summary = wiki_summary(lookup.group(2).strip())
+        speak(summary if summary else ask_ai(command))
     elif "time" in command:
         speak("The time is " + datetime.datetime.now().strftime("%I:%M %p"))
     elif "youtube" in command:
         speak("Opening YouTube")
         webbrowser.open("https://www.youtube.com")
-    elif "google" in command:
+    elif "open google" in command:
         speak("Opening Google")
         webbrowser.open("https://www.google.com")
     elif command in ("stop", "top", "exit") or "stop" in command:
@@ -106,17 +178,30 @@ def handle(command, speak):
 
 
 def worker():
-    engine = pyttsx3.init()
+    engine = pyttsx3.init() if pyttsx3 is not None else None
+    if sr is None:
+        set_status("Speech recognition unavailable")
+        root.after(0, lambda: btn.config(text="Start"))
+        log("Jarvis: The speech recognition library is not installed. Please install 'SpeechRecognition'.")
+        return
+
     r = sr.Recognizer()
+
+    if sd is None:
+        set_status("Microphone unavailable")
+        root.after(0, lambda: btn.config(text="Start"))
+        log("Jarvis: The microphone library is not installed. Please install 'sounddevice'.")
+        return
 
     def speak(text):
         log("Jarvis: " + text)
         spoken = re.sub(r"```.*?```", " The code is shown on the screen. ", text, flags=re.DOTALL)
         spoken = re.sub(r"[*`#]", "", spoken)
-        engine.say(spoken)
-        engine.runAndWait()
+        if engine is not None:
+            engine.say(spoken)
+            engine.runAndWait()
 
-    def listen(seconds=8):
+    def listen(seconds=10):
         set_status("Listening... (say Jarvis first)")
         rec = sd.rec(int(seconds * fs), samplerate=fs, channels=1, dtype="int16")
         sd.wait()
@@ -133,7 +218,7 @@ def worker():
         if command == "" or "jarvis" not in command:
             continue
         log("You: " + command)
-        command = command.replace("jarvis", "").strip()
+        command = command.replace("jarvis", "").strip(" ,.")
         if command == "":
             speak("Yes, I am listening")
             continue

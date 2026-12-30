@@ -2,16 +2,35 @@ import os
 import json
 import datetime
 import webbrowser
-import requests
-import sounddevice as sd
-import speech_recognition as sr
-import pyttsx3
-from dotenv import load_dotenv
+import urllib.request
+try:
+    import requests  # type: ignore[import-not-found]
+except ImportError:
+    requests = None
+
+try:
+    import sounddevice as sd  # type: ignore[import-not-found]
+except ImportError:
+    sd = None
+
+try:
+    import speech_recognition as sr  # type: ignore[import-not-found]
+except ImportError:
+    sr = None
+try:
+    import pyttsx3  # type: ignore[import-not-found]
+except ImportError:
+    pyttsx3 = None
+try:
+    from dotenv import load_dotenv  # type: ignore[import-not-found]
+except ImportError:
+    def load_dotenv(*args, **kwargs):
+        return False
 
 load_dotenv()
 
-engine = pyttsx3.init()
-r = sr.Recognizer()
+engine = pyttsx3.init() if pyttsx3 is not None else None
+r = sr.Recognizer() if sr is not None else None
 fs = 16000
 MODEL = "openai/gpt-oss-20b"
 MEMORY_FILE = "memory.json"
@@ -20,6 +39,7 @@ history = []
 def load_memory():
     try:
         with open(MEMORY_FILE, "r", encoding="utf-8") as f:
+            
             return json.load(f)
     except Exception:
         return {"facts": []}
@@ -32,8 +52,9 @@ memory = load_memory()
 
 def speak(text):
     print("Assistant:", text)
-    engine.say(text)
-    engine.runAndWait()
+    if engine is not None:
+        engine.say(text)
+        engine.runAndWait()
 
 def ask_ai(question):
     global history
@@ -48,8 +69,20 @@ def ask_ai(question):
     headers = {"Authorization": "Bearer " + str(os.getenv("GROQ_API_KEY"))}
     data = {"model": MODEL, "messages": messages}
     try:
-        resp = requests.post(url, headers=headers, json=data, timeout=60)
-        result = resp.json()
+        if requests is not None:
+            resp = requests.post(url, headers=headers, json=data, timeout=60)
+            result = resp.json()
+        else:
+            body = json.dumps(data).encode("utf-8")
+            req = urllib.request.Request(
+                url,
+                data=body,
+                headers={**headers, "Content-Type": "application/json"},
+                method="POST"
+            )
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                result = json.loads(resp.read().decode("utf-8"))
+
         if "choices" not in result:
             print("Groq error:", result)
             return "Sorry, the AI gave an error."
@@ -60,6 +93,15 @@ def ask_ai(question):
         return "Sorry, I could not reach the AI. Error: " + str(e)
 
 def listen(seconds=8):
+    if sd is None or sr is None or r is None:
+        missing = []
+        if sd is None:
+            missing.append("sounddevice")
+        if sr is None:
+            missing.append("SpeechRecognition")
+        print("Microphone support is unavailable because " + ", ".join(missing) + " is not installed.")
+        return ""
+
     print("Listening...")
     rec = sd.rec(int(seconds * fs), samplerate=fs, channels=1, dtype="int16")
     sd.wait()
