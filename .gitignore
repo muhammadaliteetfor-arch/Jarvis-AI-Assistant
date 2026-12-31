@@ -2,6 +2,12 @@
 .env
 .env.*
 !.env.example
+client_secret.json
+client_secrets.json
+token.json
+credentials/client_secret.json
+credentials/client_secrets.json
+credentials/token.json
 
 # Python caches, virtualenvs & build artifacts
 __pycache__/
@@ -66,5 +72,10 @@ logs/
 .jarvis_backup_auth_stabilize/
 .jarvis_undo/
 Project_Vault/
+output/
+workspace/*.mp4
+background_audio/*.mp3
+background_audio/*.wav
+background_audio/*.m4a
 test_calender.py
 legacy/test_calender.py

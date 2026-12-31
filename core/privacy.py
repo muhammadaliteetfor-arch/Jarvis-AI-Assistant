@@ -32,6 +32,8 @@ SENSITIVE_FILENAMES = frozenset({
     "voice_embeddings.npy",
     "rag_index.db",
     "credentials.json",
+    "client_secret.json",
+    "client_secrets.json",
     "token.json",
 })
 

@@ -166,6 +166,31 @@ Double-click `Launch_JARVIS.vbs` (silent) or `Launch_JARVIS.bat`, or run directl
 
 ---
 
+## YouTube Channel Management & Automation
+
+JARVIS includes a modular YouTube automation subsystem in `src/Features/youtube/` bridged via `Features/youtube_automation.py`:
+- **Auth (`youtube_auth.py`):** OAuth 2.0 handler with lazy Google API imports and fail-closed validation. `client_secrets.json`, `token.json`, and `*.pickle` are excluded via `.gitignore`.
+- **Uploader (`youtube_uploader.py`):** Automated uploads with AI-generated SEO title/description/tags, thumbnail upload, and `private` / `unlisted` / `public` / `scheduled` privacy modes.
+- **Analytics (`youtube_analytics.py`):** Real-time subscriber, view, 28-day watch time, and latest video summaries formatted for voice output.
+- **Community (`youtube_community.py`):** Comment fetching, spam/toxicity filtering, AI-drafted replies, and mandatory human confirmation before posting publicly.
+- **Worker (`youtube_worker.py`):** Non-blocking daemon thread monitoring channel health, new comments, and scheduled uploads without freezing the HUD.
+
+### YouTube Setup
+1. Install optional Google API dependencies (included in `requirements.txt`):
+   ```powershell
+   .\.venv\Scripts\python.exe -m pip install google-api-python-client google-auth-httplib2 google-auth-oauthlib
+   ```
+2. In Google Cloud Console, enable **YouTube Data API v3** and **YouTube Analytics API**, create an **OAuth 2.0 Desktop App** client ID, and save the downloaded JSON to `credentials/client_secrets.json` (or set `YOUTUBE_CLIENT_SECRETS`).
+3. Authorize once interactively via `YouTubeAuthManager().authenticate(interactive=True)` — the token is saved locally to `credentials/token.json` (or `YOUTUBE_TOKEN_PATH`).
+4. Example voice/text commands:
+   - `"Check my YouTube channel stats"`
+   - `"Read latest comments on my recent video"`
+   - `"Reply to comments on my video"` *(prompts for confirmation before posting)*
+   - `"Upload video C:\path\to\video.mp4 to YouTube"` *(prompts for confirmation)*
+   - `"Generate YouTube title, description, and tags for Python automation"`
+
+---
+
 ## Testing & CI
 
 Run the full offline unit test suite (no webcam, microphone, or API keys required):

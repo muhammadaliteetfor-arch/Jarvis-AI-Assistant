@@ -36,6 +36,7 @@ _READ_ONLY_TOOLS = frozenset({
     "search_files", "read_file", "find_on_laptop", "memory_search",
     "recall_memory", "rag_search", "get_time", "get_weather", "web_search",
     "inspect_screen", "list_tasks", "list_reminders", "list_routines",
+    "youtube_analytics", "youtube_read_comments", "youtube_generate_seo",
 })
 
 _WORKSPACE_WRITE_TOOLS = frozenset({
@@ -47,6 +48,7 @@ _EXTERNAL_OR_DESTRUCTIVE_TOOLS = frozenset({
     "send_email", "send_whatsapp", "send_message", "install_package",
     "install_app", "run_command", "git_push", "delete_file", "system_power",
     "schedule_message", "undo_last_action",
+    "youtube_upload_video", "youtube_post_reply",
 })
 
 _COMPLEX_THINK_RE = re.compile(
